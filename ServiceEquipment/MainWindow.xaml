@@ -3,25 +3,52 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ServiceEquipment"
+        
         mc:Ignorable="d"
-        Title="MainWindow" Height="800" Width="1200">
-    <Grid Margin="20">
-        <StackPanel>
+        Title="Service Equipment" Height="800" Width="1200" Background="{StaticResource BackgroundColor}">
+
+    <DockPanel Margin="20">
+
+        <!-- Top bar: ComboBox -->
+        <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+            <TextBlock Text="Select Entity:"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource TextColor}"
+                       Margin="0,0,10,0"
+                       FontWeight="Bold"/>
             <ComboBox x:Name="EntitySelector"
                       Width="200"
-                      Margin="0,0,0,10"
                       SelectionChanged="EntitySelector_SelectionChanged"/>
-
-            <TextBox x:Name="SearchBox"
-                     Width="200"
-                     Margin="0,0,0,10"
-                     
-                     KeyUp="SearchBox_KeyUp"/>
-
-            <DataGrid x:Name="EntityGrid"
-                      AutoGenerateColumns="True"
-                      Height="400"/>
         </StackPanel>
-    </Grid>
+
+        <!-- Dynamic filter panel (your original ItemsControl preserved) -->
+        <ItemsControl x:Name="ColumnFilterPanel"
+                      DockPanel.Dock="Top"
+                      Margin="0,0,0,10"
+                      HorizontalAlignment="Stretch"
+                      Foreground="{StaticResource TextColor}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
+        <!-- Data grid area -->
+        <DataGrid x:Name="EntityGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="All"
+                  SelectionMode="Single"
+                  AlternatingRowBackground="#FF2A2A2A"
+                  RowBackground="#FF252525"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  Margin="0"
+                  />
+
+    </DockPanel>
 </Window>

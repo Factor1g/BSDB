@@ -10,6 +10,6 @@ namespace Model
     {
         //public string Name => this.Megnevezes;
 
-        public DateTime? Date => this.Datum;
+        //public DateTime? Date => this.Datum;
     }
 }

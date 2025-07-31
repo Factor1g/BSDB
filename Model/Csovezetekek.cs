@@ -6,10 +6,12 @@ using System.Threading.Tasks;
 
 namespace Model
 {
-    public partial class Csovezetekek 
+    public partial class Csovezetekek : IEntity
     {
         
-        public string Name { get => this.Dn.ToString(); }
-        public DateTime? Date { get => this.AjanlatDatum; }        
+        //public string Name { get => this.Dn.ToString(); }
+        //public DateTime? Date { get => this.AjanlatDatum; }
+
+        public string Megnevezes => this.Dn.ToString();
     }
 }

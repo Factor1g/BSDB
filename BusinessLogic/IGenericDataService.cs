@@ -11,8 +11,8 @@ namespace BusinessLogic
     {
         IQueryable<T> GetAll();
         T GetById(int id);
-        IQueryable<T> SearchByName(string search);
-        IQueryable<T> FilterByDateRange(DateTime start, DateTime end);
+        //IQueryable<T> SearchByName(string search);
+        //IQueryable<T> FilterByDateRange(DateTime start, DateTime end);
       
     }
 }

@@ -21,17 +21,17 @@ namespace BusinessLogic
             return _repository.GetAll().FirstOrDefault(e => e.Id == id);
         }
 
-        public IQueryable<T> SearchByName(string search)
-        {
-            return _repository.GetAll()
-                .Where(e => e.Megnevezes.ToLower().Contains(search.ToLower()));
-        }
+        //public IQueryable<T> SearchByName(string search)
+        //{
+        //    return _repository.GetAll()
+        //        .Where(e => e.Megnevezes.ToLower().Contains(search.ToLower()));
+        //}
 
-        public IQueryable<T> FilterByDateRange(DateTime start, DateTime end)
-        {
-            return _repository.GetAll()
-                .Where(e => e.Date >= start && e.Date <= end);
-        }
+        //public IQueryable<T> FilterByDateRange(DateTime start, DateTime end)
+        //{
+        //    return _repository.GetAll()
+        //        .Where(e => e.Date >= start && e.Date <= end);
+        //}
 
     }
 }
