@@ -10,9 +10,14 @@
     <DockPanel Margin="20">
 
         <!-- Top bar: ComboBox -->
-        <StackPanel DockPanel.Dock="Top"
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,5">
+            <Button Content="Alvallakozok"
+                    HorizontalAlignment="Right"                    
+                    DockPanel.Dock="Right"
+                    Click="OpenSubcontractorWindow_Click"></Button>
+            <StackPanel DockPanel.Dock="Top"
                     Orientation="Horizontal"
-                    Margin="0,0,0,10">
+                    Margin="0,0,0,0">
             <TextBlock Text="Select Entity:"
                        VerticalAlignment="Center"
                        Foreground="{StaticResource TextColor}"
@@ -21,7 +26,9 @@
             <ComboBox x:Name="EntitySelector"
                       Width="200"
                       SelectionChanged="EntitySelector_SelectionChanged"/>
-        </StackPanel>
+           
+            </StackPanel>
+        </DockPanel>
 
         <!-- Dynamic filter panel (your original ItemsControl preserved) -->
         <ItemsControl x:Name="ColumnFilterPanel"

@@ -13,6 +13,7 @@ using DataAccess;
 using Model;
 using System.Reflection;
 using System.Diagnostics;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ServiceEquipment
 {
@@ -26,10 +27,12 @@ namespace ServiceEquipment
         private Type _currentEntityType;
         private Dictionary<string, TextBox> _filterTextBoxes = new();
         private readonly string[] ColumnPriority = { "Id", "Megnevezes", "AnyagHuf", "DijHuf" };
-        public MainWindow(IDataServiceFactory factory)
+        private readonly IServiceProvider _serviceProvider;
+        public MainWindow(IDataServiceFactory factory, IServiceProvider serviceProvider)
         {
             InitializeComponent();
             _factory = factory;
+            _serviceProvider = serviceProvider;
 
             // Populate ComboBox with available entities
             EntitySelector.ItemsSource = new List<string>
@@ -180,28 +183,19 @@ namespace ServiceEquipment
 
             EntityGrid.ItemsSource = filtered.ToList();
         }
-        //private void SearchBox_KeyUp(object sender, KeyEventArgs e)
-        //{
-        //    if (_currentService == null || _currentEntityType == null) return;
-
-        //    string search = SearchBox.Text?.Trim().ToLower();
-        //    if (string.IsNullOrEmpty(search))
-        //    {
-        //        LoadAllData();
-        //        return;
-        //    }
-
-        //    var method = _currentService.GetType().GetMethod("SearchByName");
-        //    var result = method?.Invoke(_currentService, new object[] { search }) as IEnumerable<object>;
-        //    EntityGrid.ItemsSource = result?.ToList();
-        //}
-
+        
         private Type ResolveEntityType(string name)
         {
             // Match class name from the Models.Entities namespace
             return Assembly.GetAssembly(typeof(IEntity))
                            ?.GetTypes()
                            .FirstOrDefault(t => t.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public void OpenSubcontractorWindow_Click(object sender, RoutedEventArgs e)
+        {
+            var subWindow = _serviceProvider.GetRequiredService<SubcontractorWindow>();
+            subWindow.ShowDialog();
         }
     }
 }

@@ -1,0 +1,43 @@
+﻿<Window x:Class="ServiceEquipment.SubcontractorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ServiceEquipment"
+        mc:Ignorable="d"
+        Title="SubcontractorWindow" Height="800" Width="1200"
+        Background="{StaticResource BackgroundColor}">
+    <DockPanel Margin="20">
+
+        <!-- Search bar -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Search by Név:"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <TextBox x:Name="SearchBox"
+                     Width="200"
+                     TextChanged="SearchBox_TextChanged"/>
+        </StackPanel>
+
+        <!-- DataGrid for subcontractors -->
+        <DataGrid x:Name="AlvallalkozokGrid"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  RowDetailsVisibilityMode="VisibleWhenSelected">
+
+            <!-- RowDetailsTemplate to show Kontaktok -->
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate>
+                    <DataGrid ItemsSource="{Binding Kontaktok}"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              Height="150"/>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>
+
+        </DataGrid>
+    </DockPanel>
+</Window>

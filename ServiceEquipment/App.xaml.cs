@@ -39,6 +39,9 @@ namespace ServiceEquipment
             services.AddScoped(typeof(IGenericDataService<>), typeof(GenericDataService<>));
             services.AddSingleton<IDataServiceFactory, DataServiceFactory>();
             services.AddScoped<IGenericDataService<Model.Belimo>, GenericDataService<Model.Belimo>>();
+            services.AddTransient<SubcontractorWindow>();
+            services.AddTransient<ISubcontractorServiceInterface, SubcontractorService>();
+            
             //services.AddScoped<IGenericDataService<Model.Csovezetekek>, GenericDataService<Model.Csovezetekek>>();
 
 
