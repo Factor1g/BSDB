@@ -13,6 +13,6 @@ namespace BusinessLogic
         IReadOnlyList<PropertyInfo> GetFilterableProperties(Type entityType);
         IReadOnlyList<PropertyInfo> GetOrderedGridProperties (Type entityType);
         IEnumerable<object> GetAll (Type entityType);
-        IEnumerable<object> ApplyeFileter (Type entityType, IEnumerable<object> source, IDictionary<string, string> filters);
+        IEnumerable<object> ApplyFilters (Type entityType, IEnumerable<object> source, IDictionary<string, string> filters);
     }
 }

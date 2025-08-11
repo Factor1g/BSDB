@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 
 namespace BusinessLogic
 {
-    internal class EntityBrowserService : IEntityBrowserService
+    public class EntityBrowserService : IEntityBrowserService
     {
         private readonly IDataServiceFactory _factory;
-        private static readonly string[] ColumnPriority = { "Id", "Megnevezes", "AnyagHuf", "DijHuf" };
+        private static readonly string[] ColumnPriority = { "Id", "Megnevezes","Tipus", "AnyagHuf", "DijHuf" };
         private static readonly HashSet<string> ExcludedFilterProps = new(StringComparer.OrdinalIgnoreCase)
         {
             "AnyagHuf",
@@ -44,7 +44,7 @@ namespace BusinessLogic
             _factory = factory;
         }
 
-        public IEnumerable<object> ApplyeFileter(Type entityType, IEnumerable<object> source, IDictionary<string, string> filters)
+        public IEnumerable<object> ApplyFilters(Type entityType, IEnumerable<object> source, IDictionary<string, string> filters)
         {
             if (source == null) return Enumerable.Empty<object>();
             if (filters == null || filters.Count == 0) return source;
