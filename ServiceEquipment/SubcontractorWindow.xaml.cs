@@ -32,6 +32,7 @@ namespace ServiceEquipment
 
         private void LoadData()
         {
+            
             AlvallalkozokGrid.ItemsSource = _subService.GetAll();
         }
 

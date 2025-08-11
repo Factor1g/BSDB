@@ -87,9 +87,10 @@ namespace ServiceEquipment
             EntityGrid.Columns.Clear();
             ColumnFilterPanel.ItemsSource = null;
             _filterTextBoxes = new();
+            var excludedProps = new HashSet<string> { "AnyagHuf", "DijHuf", "AnyagEur" };
 
             var props = entityType.GetProperties()
-                .Where(p => p.PropertyType == typeof(string) || p.PropertyType.IsValueType)
+                .Where(p => (p.PropertyType == typeof(string) || p.PropertyType.IsValueType) && !excludedProps.Contains(p.Name))
                 .ToList();
 
             // Rendezés: először a prioritás, majd ábécé

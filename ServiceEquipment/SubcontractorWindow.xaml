@@ -12,6 +12,7 @@
         <!-- Search bar -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
             <TextBlock Text="Search by Név:"
+                       Foreground="{StaticResource TextColor}"
                        FontWeight="Bold"
                        VerticalAlignment="Center"
                        Margin="0,0,10,0"/>
@@ -22,12 +23,15 @@
 
         <!-- DataGrid for subcontractors -->
         <DataGrid x:Name="AlvallalkozokGrid"
-                  AutoGenerateColumns="True"
+                  AutoGenerateColumns="False"
                   IsReadOnly="True"
                   SelectionMode="Single"
                   RowDetailsVisibilityMode="VisibleWhenSelected">
-
-            <!-- RowDetailsTemplate to show Kontaktok -->
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"></DataGridTextColumn>
+                <DataGridTextColumn Header="Név" Binding="{Binding Name}" Width="*"></DataGridTextColumn>
+            </DataGrid.Columns>
+                <!-- RowDetailsTemplate to show Kontaktok -->
             <DataGrid.RowDetailsTemplate>
                 <DataTemplate>
                     <DataGrid ItemsSource="{Binding Kontaktok}"
