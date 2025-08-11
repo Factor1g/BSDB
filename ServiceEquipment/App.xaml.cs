@@ -41,6 +41,7 @@ namespace ServiceEquipment
             services.AddScoped<IGenericDataService<Model.Belimo>, GenericDataService<Model.Belimo>>();
             services.AddTransient<SubcontractorWindow>();
             services.AddTransient<ISubcontractorServiceInterface, SubcontractorService>();
+            services.AddSingleton<IEntityBrowserService, IEntityBrowserService>();
             
             //services.AddScoped<IGenericDataService<Model.Csovezetekek>, GenericDataService<Model.Csovezetekek>>();
 
